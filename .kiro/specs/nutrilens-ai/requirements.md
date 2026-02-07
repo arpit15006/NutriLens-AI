@@ -174,6 +174,59 @@ NutriLens AI is a food label translation system that converts complex nutritiona
 5. THE System SHALL complete analysis and display results within 10 seconds under normal network conditions
 6. THE System SHALL function with minimal data usage suitable for users with limited mobile data plans
 
+## Problem Statement
+
+Packaged food labels are legally compliant but practically misleading. They present nutritional values, percentages, and chemical ingredient names that most people cannot interpret correctly. This leads to unhealthy daily food choices and contributes to the rise of diet-related noncommunicable diseases (NCDs).
+
+**The Gap**: Users need to understand what food does to their body over time, not just what ingredients it contains.
+
+**Impact**: According to the World Health Organization (WHO), unhealthy diets are a major driver of NCDs, which account for the majority of global deaths. Students consume ultra-processed foods daily without understanding long-term impact. Families make "healthy-looking" choices that silently increase disease risk. Diabetic and heart-risk individuals misjudge foods labeled "low sugar" or "low fat."
+
+## User Personas
+
+### Primary Users
+
+**Persona 1: College Student (Age 18-25)**
+- Regularly consumes packaged snacks and ready-to-eat foods
+- Limited nutritional knowledge
+- Budget-conscious
+- Needs quick, understandable health information
+- Uses mobile devices primarily
+
+**Persona 2: Urban Parent**
+- Makes grocery decisions for family including children
+- Concerned about children's nutrition and development
+- Wants to identify misleading marketing claims
+- Seeks practical, affordable alternatives
+- Values transparency and educational content
+
+**Persona 3: Health-Conscious Individual**
+- Has specific health concerns (diabetes, heart disease, obesity risk)
+- Wants personalized health guidance
+- Struggles to interpret technical nutritional information
+- Needs frequency-based risk assessment
+- Seeks evidence-based recommendations
+
+### Secondary Users
+- Schools and colleges (nutrition awareness programs)
+- Fitness and wellness platforms
+- Public health initiatives
+
+## Non-Goals
+
+The following are explicitly OUT OF SCOPE for NutriLens AI:
+
+- **Medical Diagnosis**: The system will NOT diagnose diseases, predict health outcomes, or identify medical conditions
+- **Medical Treatment**: The system will NOT prescribe treatments, medications, or therapeutic diets
+- **Calorie Tracking**: The system is NOT a weight-loss app or calorie counter
+- **Disease Prediction**: The system will NOT predict whether users will develop specific diseases
+- **Custom ML Training**: The system will NOT train custom machine learning or medical models
+- **Meal Planning**: The system will NOT create comprehensive meal plans or dietary programs
+- **Real-Time Monitoring**: The system will NOT track ongoing dietary patterns or health metrics
+- **Medical Device Integration**: The system will NOT integrate with medical devices or hospital systems
+
+**Positioning**: NutriLens AI is a preventive health awareness and educational tool, not a medical product.
+
 ## Assumptions
 
 - Food label images are reasonably clear and legible
@@ -183,9 +236,50 @@ NutriLens AI is a food label translation system that converts complex nutritiona
 - The system has access to a database of common food ingredients and their health effects
 - Users have basic literacy and can understand simple health explanations
 - Alternative food suggestions are based on general availability in target regions
+- The system uses pre-trained foundation models (e.g., GPT-4, Claude) via API for natural language generation
+- No custom machine learning models are trained or deployed
 
 ## Success Metrics
 
 - Users understand food health impact within 30 seconds of scanning a label
 - Reduced repeat scans of high-risk foods over time, indicating behavior change
 - Positive user feedback on clarity and usefulness (target: 80% satisfaction rate)
+- High accuracy in OCR extraction (target: 85%+ for standard labels)
+- Low error rate in health impact generation (target: <5% requiring manual correction)
+- User engagement with alternative food suggestions (target: 60%+ view alternatives)
+
+## Ethical Considerations and Responsible AI
+
+### Transparency
+- Clear communication that the system provides educational information, not medical advice
+- Visible disclaimers on all health impact explanations
+- Acknowledgment of limitations and uncertainty in nutritional science
+- Explanation of reasoning behind health assessments
+
+### Privacy and Data Protection
+- No storage of uploaded images after analysis
+- No retention of user health profiles beyond session
+- No third-party data sharing
+- Local processing where technically feasible
+- Clear privacy policy accessible to all users
+
+### Safety and Non-Maleficence
+- No medical diagnosis, disease prediction, or treatment recommendations
+- Use of probabilistic language to avoid false certainty
+- Conservative approach when data is incomplete or uncertain
+- Emphasis on consulting healthcare professionals for medical guidance
+- Special caution with advice for children and people with health conditions
+
+### Fairness and Accessibility
+- Health guidelines based on reputable sources (WHO, FDA, peer-reviewed research)
+- Avoidance of cultural bias in alternative food suggestions
+- Alternatives accessible to different socioeconomic groups
+- Simple language accessible to users with basic literacy (8th-grade reading level)
+- Mobile-friendly interface for widespread access
+
+### Accountability
+- Logging of system decisions for audit purposes
+- Monitoring for errors and biases in explanations
+- Mechanism for user feedback and corrections
+- Regular review of health guidelines and alternative suggestions
+- Version control for health guideline databases
